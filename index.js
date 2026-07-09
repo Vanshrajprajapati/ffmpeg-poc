@@ -29,16 +29,7 @@ const storage = multer.diskStorage({
 //multer configuration
 const upload = multer({ storage: storage });
 
-app.use(
-    cors({
-        origin: [
-            "http://localhost:4000",
-            "http://localhost:3000",
-            "http://localhost:5173",
-        ],
-        credentials: true,
-    }),
-);
+app.use(cors()); // allowed cors for all
 app.use((req, res, next) => {
     res.header("Access-Control-Allow-Origin", "*");
     res.header(
@@ -71,7 +62,7 @@ app.post("/upload", upload.single("file"), (req, res) => {
     //ffmpeg
     const ffmpegCommand = `ffmpeg -i ${videoPath} -codec:v libx264 -codec:a aac -hls_time 10 -hls_playlist_type vod -hls_segment_filename "${outputPath}/segment%03d.ts" -start_number 0 ${hlsPath}`;
 
-    // no queue because of POC,  
+    // no queue because of POC,
     exec(ffmpegCommand, (error, stdout, stderr) => {
         if (error) {
             console.log(`exec error: ${error}`);
