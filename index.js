@@ -10,6 +10,7 @@ import { stdout, stderr } from "process";
 const PORT = 4000;
 
 const app = express();
+app.use(cors({})); // allowed cors for all
 
 //multer
 
@@ -29,15 +30,14 @@ const storage = multer.diskStorage({
 //multer configuration
 const upload = multer({ storage: storage });
 
-app.use(cors()); // allowed cors for all
-app.use((req, res, next) => {
-    res.header("Access-Control-Allow-Origin", "*");
-    res.header(
-        "Access-Control-Allow-Origin",
-        "Origin, X-Requested-With, Content-Type, Accept",
-    );
-    next();
-});
+// app.use((req, res, next) => {
+//     res.header("*");
+//     res.header(
+//         "Access-Control-Allow-Origin",
+//         "Origin, X-Requested-With, Content-Type, Accept",
+//     );
+//     next();
+// });
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
